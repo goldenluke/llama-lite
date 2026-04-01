@@ -1,17 +1,17 @@
-# ChatGPT Lite
+# LabSUS - UFT Chat Bot
 
 [English](./README.md) | 简体中文
 
 ## 演示
 
-访问 [ChatGPT Lite 演示网站](https://gptlite.vercel.app)
+访问 [LabSUS - UFT Chat Bot 演示网站](https://gptlite.vercel.app)
 
 ![浅色主题](./docs/images/demo.jpg)
 ![深色主题](./docs/images/demo-dark.jpg)
 
 ## 功能介绍
 
-ChatGPT Lite 是一个基于 Next.js 16 和 [OpenAI Chat API](https://platform.openai.com/docs/api-reference/chat) 的轻量级 ChatGPT 网页应用，支持 OpenAI 与 Azure OpenAI 账户。
+LabSUS - UFT Chat Bot 是一个基于 Next.js 16 和 [OpenAI Chat API](https://platform.openai.com/docs/api-reference/chat) 的轻量级 ChatGPT 网页应用，支持 OpenAI 与 Azure OpenAI 账户。
 
 **核心功能：**
 

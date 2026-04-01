@@ -29,7 +29,7 @@ export function Header(): React.JSX.Element {
         </div>
         <nav className="flex flex-1 items-center justify-end gap-1 sm:gap-2">
           <ThemeToggle />
-          <ButtonWithTooltip label="Open ChatGPT Lite on GitHub" placement="bottom">
+          <ButtonWithTooltip label="Open LabSUS - UFT Chat Bot on GitHub" placement="bottom">
             <Button
               variant="ghost"
               size="icon"
@@ -40,7 +40,7 @@ export function Header(): React.JSX.Element {
                 href="https://github.com/blrchen/chatgpt-lite"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Open ChatGPT Lite on GitHub"
+                aria-label="Open LabSUS - UFT Chat Bot on GitHub"
               >
                 <Github className="size-5" aria-hidden="true" />
               </a>

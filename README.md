@@ -1,17 +1,17 @@
-# ChatGPT Lite
+# LabSUS - UFT Chat Bot
 
 English | [简体中文](./README.zh-CN.md)
 
 ## Demo
 
-Try the [ChatGPT Lite Demo Site](https://gptlite.vercel.app).
+Try the [LabSUS - UFT Chat Bot Demo Site](https://gptlite.vercel.app).
 
-![ChatGPT Lite Light Theme](./docs/images/demo.jpg)
-![ChatGPT Lite Dark Theme](./docs/images/demo-dark.jpg)
+![LabSUS - UFT Chat Bot Light Theme](./docs/images/demo.jpg)
+![LabSUS - UFT Chat Bot Dark Theme](./docs/images/demo-dark.jpg)
 
 ## Features
 
-ChatGPT Lite is a lightweight ChatGPT web application built with Next.js 16 and the [OpenAI Chat API](https://platform.openai.com/docs/api-reference/chat). It supports both OpenAI and Azure OpenAI accounts.
+LabSUS - UFT Chat Bot is a lightweight ChatGPT web application built with Next.js 16 and the [OpenAI Chat API](https://platform.openai.com/docs/api-reference/chat). It supports both OpenAI and Azure OpenAI accounts.
 
 **Core Features:**
 

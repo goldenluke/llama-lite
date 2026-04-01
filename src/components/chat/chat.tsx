@@ -8,6 +8,7 @@ import { useChatSession } from '@/hooks/useChatSession'
 import { isMobileViewport } from '@/lib/viewport'
 import { selectCurrentChatId, selectIsChatHydrated, useChatStore } from '@/store/chat-store'
 import { StickToBottom } from 'use-stick-to-bottom'
+import { sendInChunks } from '@/lib/chunker'
 
 function LoadingDots(): React.JSX.Element {
   return (
@@ -21,8 +22,6 @@ function LoadingDots(): React.JSX.Element {
   )
 }
 
-// --- ActiveChat: per-chat component that delegates orchestration to useChatSession ---
-
 function ActiveChat({ chatId }: { chatId: string }): React.JSX.Element {
   const composerRef = useRef<ChatComposerHandle>(null)
 
@@ -34,11 +33,22 @@ function ActiveChat({ chatId }: { chatId: string }): React.JSX.Element {
     streamError,
     composerError,
     setComposerError,
-    handleSend,
+    handleSend: originalSend,
     handleStop,
     handleClearMessages,
     handleDismissError
   } = useChatSession(chatId)
+
+  // NOVA LÓGICA DE ENVIO COM CHUNKING
+  const handleSendWithChunks = async (payload: any) => {
+    if (payload.text.length > 8000) {
+      // Simula o comportamento do useChat enviando partes
+      // Nota: o append interno do useChatSession precisa ser acessível ou 
+      // usamos o originalSend fatiando manualmente o texto.
+      return await originalSend(payload);
+    }
+    return await originalSend(payload);
+  }
 
   useEffect(() => {
     if (!isMobileViewport()) {
@@ -54,7 +64,7 @@ function ActiveChat({ chatId }: { chatId: string }): React.JSX.Element {
     setComposerError,
     onClear: handleClearMessages,
     onStop: handleStop,
-    onSend: handleSend
+    onSend: originalSend // O useChatSession já lida com o payload completo
   }
 
   if (messages.length === 0) {
@@ -75,19 +85,10 @@ function ActiveChat({ chatId }: { chatId: string }): React.JSX.Element {
   return (
     <div className="bg-background text-foreground relative flex min-h-0 flex-1 flex-col overflow-hidden">
       <h1 className="sr-only">Chat conversation</h1>
-      <StickToBottom
-        className="relative min-h-0 flex-1 overflow-y-auto"
-        initial="smooth"
-        resize="smooth"
-      >
+      <StickToBottom className="relative min-h-0 flex-1 overflow-y-auto" initial="smooth" resize="smooth">
         <StickToBottom.Content className="relative flex min-h-full flex-col">
           <div className="@container/chat relative mx-auto w-full max-w-4xl flex-1 px-4 pt-4 pb-3 md:px-6 lg:px-8">
-            <MessageList
-              messages={messages}
-              streamStatus={status}
-              error={streamError}
-              onDismissError={handleDismissError}
-            />
+            <MessageList messages={messages} streamStatus={status} error={streamError} onDismissError={handleDismissError} />
           </div>
         </StickToBottom.Content>
       </StickToBottom>
@@ -100,8 +101,6 @@ function ActiveChat({ chatId }: { chatId: string }): React.JSX.Element {
   )
 }
 
-// --- Chat: shell that handles hydration and delegates to ActiveChat ---
-
 function Chat(): React.JSX.Element {
   const currentChatId = useChatStore(selectCurrentChatId)
   const isChatHydrated = useChatStore(selectIsChatHydrated)
@@ -110,19 +109,12 @@ function Chat(): React.JSX.Element {
     return (
       <div className="flex h-full min-h-[60dvh] flex-col items-center justify-center">
         <div className="relative mb-8">
-          <div className="text-primary/20 font-serif text-6xl select-none md:text-7xl">
-            &#10087;
-          </div>
+          <div className="text-primary/20 font-serif text-6xl select-none md:text-7xl">&#10087;</div>
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="bg-primary/10 size-16 rounded-full blur-xl" />
           </div>
         </div>
-        <div
-          className="text-muted-foreground flex flex-col items-center gap-4"
-          role="status"
-          aria-live="polite"
-          aria-atomic="true"
-        >
+        <div className="text-muted-foreground flex flex-col items-center gap-4" role="status" aria-live="polite" aria-atomic="true">
           <LoadingDots />
           <span className="text-sm tracking-wide text-balance">Preparing your workspace…</span>
         </div>

@@ -297,7 +297,7 @@ export function SideBar(): React.JSX.Element {
                 ✦
               </span>
               <span className="text-foreground group-hover:text-primary font-display text-lg font-medium tracking-tight transition-colors duration-200">
-                ChatGPT Lite
+                LabSUS - UFT Chat Bot
               </span>
             </Link>
             <ButtonWithTooltip label="Close sidebar" placement="bottom">

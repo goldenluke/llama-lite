@@ -5,15 +5,17 @@ export function createChatTransport() {
   return new DefaultChatTransport<ChatMessage>({
     api: '/api/chat',
     prepareSendMessagesRequest: ({ messages, body, headers }) => {
-      const prompt = typeof body?.prompt === 'string' ? body.prompt : ''
-
+      // Extrai o prompt da persona ou usa o padrão
+      const prompt = body?.personaPrompt || body?.prompt || '';
+      
       return {
         headers: {
           ...headers,
-          Accept: 'text/event-stream'
+          'Content-Type': 'application/json',
         },
         body: {
           prompt,
+          // Envia apenas o essencial para não quebrar a Groq
           messages: messages.map(({ role, parts }) => ({ role, parts }))
         }
       }

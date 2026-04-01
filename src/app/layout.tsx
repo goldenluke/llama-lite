@@ -13,10 +13,10 @@ import { appFontClassName } from './fonts'
 
 export const metadata: Metadata = {
   title: {
-    default: 'ChatGPT Lite',
-    template: `%s - ChatGPT Lite`
+    default: 'LabSUS - UFT Chat Bot',
+    template: `%s - LabSUS - UFT Chat Bot`
   },
-  description: 'AI assistant powered by ChatGPT',
+  description: 'Assistente de Inteligência Artificial voltado à análise de dados em saúde pública (SUS)',
   icons: {
     icon: '/favicon.ico',
     shortcut: '/favicon-16x16.png',
@@ -54,12 +54,12 @@ export default function RootLayout({ children }: RootLayoutProps): React.JSX.Ele
           {THEME_PRESET_STYLE_SCRIPT}
         </Script>
         <ThemeProvider>
-          <main
+          <div suppressHydrationWarning={true}
             id="main-content"
             className="bg-background text-foreground flex h-full flex-1 flex-col overflow-hidden"
           >
             {children}
-          </main>
+          </div>
         </ThemeProvider>
         <DeferredAnalytics />
       </body>
